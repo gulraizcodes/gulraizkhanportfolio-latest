@@ -20,6 +20,7 @@ import easyChefOnboardingStep1 from "../../../images/case-study-images/easychef/
 import easyChefOnboardingStep2 from "../../../images/case-study-images/easychef/onborading-step-2.png";
 import easyChefOnboardingStep3 from "../../../images/case-study-images/easychef/onborading-step-3.png";
 import easyChefOnboardingStep4 from "../../../images/case-study-images/easychef/onborading-step-4.png";
+import easyChefHeadingMobileMockup from "../../../images/case-study-images/easychef/heading-mobile-mockup.png";
 import easyChefWireframes from "../../../images/case-study-images/easychef/wireframes.png";
 import designSystemIcon from "../../../images/icons/2. DS.svg";
 import pageIcon from "../../../images/icons/4. Page.svg";
@@ -222,7 +223,8 @@ export function JalsaaCaseStudy({ showBackBar = true }: JalsaaCaseStudyProps): J
     <div className="min-h-screen bg-white font-geist text-[#1a1a1a]">
       {showBackBar ? <CaseStudyBackToMainSection /> : null}
 
-      <div className="grid min-h-[min(100vh,920px)] grid-cols-1 lg:grid-cols-2">
+      <div className="w-full lg:mx-auto lg:max-w-[1240px]">
+        <div className="grid min-h-[min(100vh,920px)] grid-cols-1 lg:grid-cols-2">
         <section className="relative flex flex-col justify-center px-6 py-14 md:px-14 lg:py-10 lg:pl-16 lg:pr-10">
           <div className="relative z-[1] mb-10">
             <img
@@ -253,11 +255,21 @@ export function JalsaaCaseStudy({ showBackBar = true }: JalsaaCaseStudyProps): J
         </section>
 
         <section
-          className="relative flex items-center justify-center overflow-hidden bg-gradient-to-b from-[#FF4D4D] via-[#FF5C5C] to-[#FFB4B4] px-6 py-16 lg:py-10"
+          className="relative flex items-center justify-center overflow-hidden bg-white lg:bg-gradient-to-b lg:from-[#FF4D4D] lg:via-[#FF5C5C] lg:to-[#FFB4B4] lg:px-6 lg:py-10"
           aria-label="App preview"
         >
-          <PantryMockScreen />
+          <img
+            src={easyChefHeadingMobileMockup}
+            alt="EasyChef Pro — mobile app preview"
+            className="block w-full max-w-none object-cover object-center lg:hidden"
+            loading="eager"
+            decoding="async"
+          />
+          <div className="hidden w-full flex-col items-center justify-center px-6 py-16 lg:flex lg:py-10">
+            <PantryMockScreen />
+          </div>
         </section>
+        </div>
       </div>
 
       <article className="mx-auto max-w-[1240px] px-6 pb-24 pt-16 text-black md:px-10 lg:px-12">
