@@ -58,8 +58,8 @@ export const PricingPlansSection = (): JSX.Element => {
                 </h2>
               </div>
 
-              <Button className="w-full lg:w-auto h-[44px] md:h-[50px] gap-1.5 px-4 md:px-5 py-3 md:py-3.5 rounded-xl shadow-[inset_0px_2px_2px_#ffffff40,0px_0px_0px_3px_#0a453033] bg-[linear-gradient(180deg,rgba(13,89,62,1)_0%,rgba(10,69,48,1)_100%)] opacity-0">
-                <span className="[font-family:'Geist',Helvetica] font-semibold text-white text-sm md:text-base leading-6 text-center">
+              <Button className="w-full gap-1.5 rounded-xl px-4 shadow-[inset_0px_2px_2px_#ffffff40,0px_0px_0px_3px_#0a453033] bg-[linear-gradient(180deg,rgba(13,89,62,1)_0%,rgba(10,69,48,1)_100%)] opacity-0 lg:w-auto md:px-5">
+                <span className="[font-family:'Geist',Helvetica] font-bold text-white text-sm md:text-base leading-6 text-center">
                   Book a 30-min free call
                 </span>
               </Button>
@@ -107,7 +107,7 @@ export const PricingPlansSection = (): JSX.Element => {
 
                     <Button
                       variant="outline"
-                      className="w-full sm:w-auto h-[50px] px-4 md:px-5 py-3 rounded-lg border border-solid border-[#dfdfb8] shadow-shadow-xs bg-[linear-gradient(180deg,rgba(247,247,237,1)_0%,rgba(240,240,221,1)_100%)] font-['Geist',Helvetica] font-semibold text-[#292929] text-sm md:text-base"
+                      className="w-full rounded-lg border border-solid border-[#dfdfb8] px-4 font-['Geist',Helvetica] text-sm text-[#292929] shadow-shadow-xs bg-[linear-gradient(180deg,rgba(247,247,237,1)_0%,rgba(240,240,221,1)_100%)] sm:w-auto md:px-5 md:text-base"
                     >
                       BOOK FREE 30-MIN STRATEGY CALL
                     </Button>
@@ -153,8 +153,8 @@ export const PricingPlansSection = (): JSX.Element => {
                       </p>
                     </div>
 
-                    <Button className="w-full h-[44px] md:h-[50px] py-3 md:py-3.5 px-4 md:px-5 rounded-xl border-t border-[#0a4530] shadow-[inset_0px_2px_2px_#ffffff40,0px_0px_0px_3px_#f7f7f7] bg-[linear-gradient(180deg,rgba(13,89,62,1)_0%,rgba(10,69,48,1)_100%)] text-basewhite">
-                      <span className="[font-family:'Geist',Helvetica] font-semibold text-sm md:text-base tracking-[0] leading-6 text-center">
+                    <Button className="w-full rounded-xl border-t border-[#0a4530] px-4 text-basewhite shadow-[inset_0px_2px_2px_#ffffff40,0px_0px_0px_3px_#f7f7f7] bg-[linear-gradient(180deg,rgba(13,89,62,1)_0%,rgba(10,69,48,1)_100%)] md:px-5">
+                      <span className="[font-family:'Geist',Helvetica] font-bold text-sm md:text-base tracking-[0] leading-6 text-center">
                         BOOK FREE 30-MIN STRATEGY CALL
                       </span>
                     </Button>

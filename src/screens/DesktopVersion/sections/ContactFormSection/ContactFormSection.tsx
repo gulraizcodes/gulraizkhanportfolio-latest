@@ -12,11 +12,11 @@ import {
 import { Textarea } from "../../../../components/ui/textarea";
 
 export const ContactFormSection = (): JSX.Element => {
-  // Data for the bullet points in the booking card
+  // Same bullet asset and layout as `PricingPlansSection` feature lists
   const expectationItems = [
-    { icon: "/src/images/bullet-point.svg", text: "A Brief Introduction" },
-    { icon: "/src/images/bullet-point.svg", text: "An Overview Of Your Project" },
-    { icon: "/src/images/bullet-point.svg", text: "Clarity On How I Can Help" },
+    "A Brief Introduction",
+    "An Overview Of Your Project",
+    "Clarity On How I Can Help",
   ];
 
   return (
@@ -48,8 +48,8 @@ export const ContactFormSection = (): JSX.Element => {
                 </div>
               </div>
 
-              <Button className="w-full lg:w-auto h-[44px] md:h-[50px] gap-1.5 px-4 md:px-5 py-3 md:py-3.5 rounded-xl border-t [border-top-style:solid] border-[#0a4530] shadow-[inset_0px_2px_2px_#ffffff40,0px_0px_0px_3px_#f7f7f7] bg-[linear-gradient(180deg,rgba(13,89,62,1)_0%,rgba(10,69,48,1)_100%)]">
-                <span className="[font-family:'Geist',Helvetica] font-semibold text-white text-sm md:text-base leading-6 text-center">
+              <Button className="w-full gap-1.5 rounded-xl border-t [border-top-style:solid] border-[#0a4530] px-4 shadow-[inset_0px_2px_2px_#ffffff40,0px_0px_0px_3px_#f7f7f7] bg-[linear-gradient(180deg,rgba(13,89,62,1)_0%,rgba(10,69,48,1)_100%)] lg:w-auto md:px-5">
+                <span className="[font-family:'Geist',Helvetica] font-bold text-white text-sm md:text-base leading-6 text-center">
                   BOOK FREE 30-MIN STRATEGY CALL
                 </span>
               </Button>
@@ -125,8 +125,8 @@ export const ContactFormSection = (): JSX.Element => {
                     />
                   </div>
 
-                  <Button className="w-full h-[44px] md:h-[50px] gap-1.5 px-4 md:px-5 py-3 md:py-3.5 rounded-xl border-t [border-top-style:solid] border-[#0a4530] shadow-[inset_0px_2px_2px_#ffffff40,0px_0px_0px_3px_#f7f7f7] bg-[linear-gradient(180deg,rgba(13,89,62,1)_0%,rgba(10,69,48,1)_100%)]">
-                    <span className="[font-family:'Geist',Helvetica] font-semibold text-white text-sm md:text-base leading-6 text-center">
+                  <Button className="w-full gap-1.5 rounded-xl border-t [border-top-style:solid] border-[#0a4530] px-4 shadow-[inset_0px_2px_2px_#ffffff40,0px_0px_0px_3px_#f7f7f7] bg-[linear-gradient(180deg,rgba(13,89,62,1)_0%,rgba(10,69,48,1)_100%)] md:px-5">
+                    <span className="[font-family:'Geist',Helvetica] font-bold text-white text-sm md:text-base leading-6 text-center">
                       START THE CONVERSATION
                     </span>
                   </Button>
@@ -155,25 +155,23 @@ export const ContactFormSection = (): JSX.Element => {
                       What To Expect In ~30 Minutes:
                     </h3>
 
-                    <div className="flex flex-col items-start gap-1.5 w-full">
-                      {expectationItems.map((item, index) => (
+                    <div className="flex flex-col gap-1.5 w-full">
+                      {expectationItems.map((text, index) => (
                         <div
                           key={index}
-                          className="flex items-center gap-2.5 w-full"
+                          className="flex items-center gap-2.5"
                         >
-                          <div className="w-6 h-[23.64px] bg-[url(${item.icon})] bg-[100%_100%]" />
-                          <div className="flex-1 [font-family:'Geist',Helvetica] font-normal text-white text-base tracking-[-0.32px] leading-[25.6px]">
-                            <span className="text-sm md:text-base">
-                              {item.text}
-                            </span>
-                          </div>
+                          <div className="w-6 h-[23.64px] bg-[url(/src/images/bullet_point_svg.svg)] bg-[100%_100%] shrink-0" />
+                          <p className="[font-family:'Geist',Helvetica] font-normal text-white text-sm md:text-base tracking-[-0.28px] md:tracking-[-0.32px] leading-[22.4px] md:leading-[25.6px]">
+                            {text}
+                          </p>
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  <Button className="w-full gap-2 px-5 py-3 rounded-lg border border-solid border-[#dfdfb8] shadow-shadow-xs bg-[linear-gradient(180deg,rgba(247,247,237,1)_0%,rgba(240,240,221,1)_100%)]">
-                    <span className="[font-family:'Geist',Helvetica] font-semibold text-[#292929] text-sm md:text-base leading-6 text-center">
+                  <Button className="w-full gap-2 rounded-lg border border-solid border-[#dfdfb8] px-5 shadow-shadow-xs bg-[linear-gradient(180deg,rgba(247,247,237,1)_0%,rgba(240,240,221,1)_100%)]">
+                    <span className="[font-family:'Geist',Helvetica] font-bold text-[#292929] text-sm md:text-base leading-6 text-center">
                       BOOK A 30 MIN FREE STARTEGY CALL
                     </span>
                   </Button>

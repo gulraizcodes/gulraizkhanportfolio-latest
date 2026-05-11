@@ -3,9 +3,15 @@ import { Avatar, AvatarImage } from "../../../../components/ui/avatar";
 import { Button } from "../../../../components/ui/button";
 import { Card, CardContent } from "../../../../components/ui/card";
 
+const ff = "[font-family:'Geist',Helvetica]";
+
+/** Laptop / product mock — `src/images/project-images/footer-image.png` */
+const FOOTER_IMAGE = "/src/images/project-images/footer-image.png";
+
+/** Gradient “gulraiz” wordmark below the footer card row */
+const FOOTER_GRADIENT = "/src/images/footer-gradient.svg";
+
 export const FooterSection = (): JSX.Element => {
-  // Social media data for mapping
-  // Replace the icon file names below with your social media icons from /src/images
   const socialMediaLinks = [
     { src: "/src/images/facebook_svg.svg", alt: "Facebook" },
     { src: "/src/images/dribbble_svg.svg", alt: "Dribbble" },
@@ -17,105 +23,80 @@ export const FooterSection = (): JSX.Element => {
   ];
 
   return (
-    <footer className="flex flex-col w-full items-start gap-2.5 bg-[#0a4530] scroll-mt-10">
+    <footer className={`flex w-full flex-col bg-[#0a4530] scroll-mt-10 ${ff}`}>
       <SectionAnimationWrapper>
-        <div className="flex flex-col items-start w-full">
+        <div className="flex w-full flex-col">
+          {/* Top CTA */}
           <div className="w-full">
-            <div className="container px-4 lg:px-0 py-8 md:py-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-              <div className="flex flex-col lg:max-w-[466.01px] items-start justify-center gap-4">
+            <div className="container flex flex-col justify-between gap-6 px-4 py-8 md:py-10 lg:flex-row lg:items-center lg:px-0">
+              <div className="flex max-w-[466px] flex-col justify-center gap-4">
                 <div className="flex items-center gap-2.5">
-                  <img
-                    className="w-5 h-5"
-                    alt="Frame"
-                    src="/src/images/component_svg.svg"
-                  />
-                  <div className="w-fit font-medium text-white text-sm md:text-base text-center tracking-[0] leading-normal font-sans">
-                    SCROLLED THIS FAR? LET&apos;S TALK
-                  </div>
+                  <img className="h-5 w-5 shrink-0" alt="" src="/src/images/component_svg.svg" decoding="async" />
+                  <p className="text-sm font-medium text-white md:text-base">SCROLLED THIS FAR? LET&apos;S TALK</p>
                 </div>
 
-                <div className="lg:w-[466.01px] font-sans text-white text-[24px] md:text-[28px] lg:text-[32px] tracking-[-0.48px] md:tracking-[-0.56px] lg:tracking-[-0.64px] leading-[31.2px] md:leading-[36.4px] lg:leading-[41.6px]">
-                  <span className="font-light tracking-[-0.20px]">
-                    GREAT IDEAS DESERVE
-                    <br />
-                  </span>
-                  <span className="font-semibold tracking-[-0.20px]">
-                    GREAT EXECUTION.
-                  </span>
+                <div className="text-[24px] font-sans leading-[1.25] tracking-[-0.02em] text-white md:text-[28px] lg:text-[32px]">
+                  <span className="font-light">GREAT IDEAS DESERVE</span>
+                  <br />
+                  <span className="font-semibold">GREAT EXECUTION. LET&apos;S TALK.</span>
                 </div>
               </div>
 
               <Button
-                className="w-full lg:w-auto px-4 md:px-5 py-3 rounded-lg border border-solid border-[#dfdfb8] shadow-shadow-xs bg-[linear-gradient(180deg,rgba(247,247,237,1)_0%,rgba(240,240,221,1)_100%)]"
+                className="w-full rounded-lg border border-solid border-[#dfdfb8] px-4 shadow-shadow-xs lg:w-auto bg-[linear-gradient(180deg,rgba(247,247,237,1)_0%,rgba(240,240,221,1)_100%)]"
                 variant="outline"
               >
-                <span className="font-semibold text-[#292929] text-sm md:text-base leading-6 text-center font-sans">
-                  BOOK A 30 MIN FREE STARTEGY CALL
+                <span className="text-center text-sm font-bold uppercase tracking-wide text-[#292929] md:text-base">
+                  BOOK A 30 MIN FREE STRATEGY CALL
                 </span>
               </Button>
             </div>
           </div>
 
-          <div className="w-full -mt-0.5">
-            <div className="container px-4 lg:px-0 flex flex-col lg:flex-row lg:items-end gap-6">
-              <Card className="flex-1 bg-[#083928] rounded-2xl border-none">
+          {/* Single wrapper: contact card + laptop mockup (side by side) */}
+          <div className="container px-4 pb-6 lg:px-0 lg:pb-8">
+            <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-2 lg:gap-8">
+              <Card className="min-w-0 flex-1 rounded-2xl border border-white/10 bg-[#083928] shadow-none">
                 <CardContent className="p-4 md:p-6">
-                  <div className="flex flex-col lg:w-[356px] items-start gap-4 md:gap-6">
-                    <div className="flex flex-col items-start gap-4 w-full">
-                      <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
-                        <Avatar className="w-[55.06px] h-[55.06px] bg-[#d9d9d9] rounded-[27.53px]">
-                          <AvatarImage
-                            className="object-cover"
-                            alt="Gulraiz Khan"
-                            src="/src/images/pfp.png"
-                          />
+                  <div className="flex flex-col items-start gap-4 md:gap-6 lg:max-w-[400px]">
+                    <div className="flex w-full flex-col gap-4">
+                      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+                        <Avatar className="h-[55px] w-[55px] shrink-0 rounded-full bg-[#d9d9d9]">
+                          <AvatarImage className="object-cover" alt="Gulraiz Khan" src="/src/images/pfp.png" />
                         </Avatar>
-                        <div className="flex flex-col items-start gap-[3px]">
-                          <div className="w-fit font-medium text-white text-xl md:text-2xl leading-normal font-sans">
-                            Gulraiz Khan
-                          </div>
-                          <div className="w-fit font-medium text-white text-sm md:text-base leading-normal font-sans">
-                            Product (UX.UI) Designer
-                          </div>
+                        <div className="flex flex-col gap-[3px]">
+                          <p className="text-xl font-medium text-white md:text-2xl">Gulraiz Khan</p>
+                          <p className="text-sm font-medium text-white/85 md:text-base">Product (UX.UI) Designer</p>
                         </div>
                       </div>
 
-                      <div className="w-full font-normal text-white text-sm md:text-base leading-normal font-sans">
-                        Reach out if you need a quick, fast web designer ready
-                        to your help business.
-                      </div>
+                      <p className="text-sm font-normal leading-relaxed text-white md:text-base">
+                        Reach out if you need a quick, fast web designer ready to help your business.
+                      </p>
                     </div>
 
-                    <div className="flex flex-col lg:w-[309px] items-start gap-2">
-                      <div className="w-full font-medium text-white text-sm md:text-base leading-normal [font-family:'Geist',Helvetica]">
-                        Contact me
-                      </div>
+                    <div className="flex flex-col gap-2">
+                      <p className="text-sm font-medium text-white md:text-base">Contact me</p>
                       <a
-                        className="w-fit font-medium text-white text-lg md:text-xl lg:text-2xl leading-normal font-['Geist',Helvetica] break-all transition-opacity duration-200 hover:opacity-80"
+                        className="w-fit break-all text-lg font-medium text-white transition-opacity hover:opacity-80 md:text-xl lg:text-2xl"
                         href="mailto:hello@gulraiz.design"
                       >
                         hello@gulraiz.design
                       </a>
                     </div>
 
-                    <div className="flex flex-col lg:w-[356px] items-start gap-2">
-                      <div className="w-full font-medium text-white text-sm md:text-base leading-normal [font-family:'Geist',Helvetica]">
-                        My socials
-                      </div>
-                      <div className="flex items-center gap-2 w-full flex-wrap">
+                    <div className="flex w-full flex-col gap-2">
+                      <p className="text-sm font-medium text-white md:text-base">My socials</p>
+                      <div className="flex flex-wrap gap-2">
                         {socialMediaLinks.map((social, index) => (
                           <div
-                            key={`social-${index}`}
-                            className="group relative flex items-center gap-2.5 p-2 md:p-2.5 bg-[#0a4530] rounded-2xl transition-all duration-300 ease-out hover:-translate-y-1 hover:bg-[#0d593e] hover:shadow-[0_8px_24px_rgba(0,0,0,0.18)] focus-within:-translate-y-1 focus-within:bg-[#0d593e] focus-within:shadow-[0_8px_24px_rgba(0,0,0,0.18)]"
+                            key={`social-${social.alt}-${index}`}
+                            className="group relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0a4530]/95 ring-1 ring-white/15 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#0d593e] hover:shadow-[0_8px_24px_rgba(0,0,0,0.2)] focus-within:-translate-y-0.5 focus-within:bg-[#0d593e]"
                           >
-                            <span className="pointer-events-none absolute left-1/2 bottom-full mb-2 -translate-x-1/2 rounded-md bg-white px-2 py-1 text-xs font-medium text-[#083928] opacity-0 shadow-sm transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100">
+                            <span className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 rounded-md bg-white px-2 py-1 text-xs font-medium text-[#083928] opacity-0 shadow-sm transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100">
                               {social.alt}
                             </span>
-                            <img
-                              className="w-5 h-5 md:w-6 md:h-6"
-                              alt={social.alt}
-                              src={social.src}
-                            />
+                            <img className="h-5 w-5" alt="" src={social.src} decoding="async" />
                           </div>
                         ))}
                       </div>
@@ -124,12 +105,28 @@ export const FooterSection = (): JSX.Element => {
                 </CardContent>
               </Card>
 
-              <img
-                className="w-full h-[200px] md:h-[250px] lg:h-[299px] -mt-0.5"
-                alt="Frame"
-                src="/src/images/footer-bottom-text.svg"
-              />
+              <div className="flex min-h-[clamp(220px,52vw,420px)] min-w-0 w-full lg:h-full lg:min-h-0">
+                <div className="relative min-h-0 w-full flex-1 overflow-hidden rounded-2xl bg-[#141414] ring-1 ring-white/10">
+                  <img
+                    className="absolute inset-0 h-full w-full object-cover object-center drop-shadow-[0_20px_40px_rgba(0,0,0,0.35)]"
+                    alt="Portfolio website preview"
+                    src={FOOTER_IMAGE}
+                    decoding="async"
+                    sizes="(max-width: 1023px) 100vw, min(640px, 50vw)"
+                  />
+                </div>
+              </div>
             </div>
+          </div>
+
+          {/* Gradient “gulraiz” wordmark — same horizontal max as container above; scales down on small screens */}
+          <div className="container px-4 pt-4 lg:px-0 lg:pt-6" aria-hidden>
+            <img
+              className="mx-auto block aspect-[1240/275] h-auto w-full max-w-full object-contain object-center select-none opacity-[0.45]"
+              alt=""
+              src={FOOTER_GRADIENT}
+              decoding="async"
+            />
           </div>
         </div>
       </SectionAnimationWrapper>

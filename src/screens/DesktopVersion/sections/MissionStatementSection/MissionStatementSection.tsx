@@ -34,7 +34,7 @@ export const MissionStatementSection = (): JSX.Element => {
             </h2>
           </div>
 
-          <Button className="w-full lg:w-auto px-4 md:px-5 py-3 rounded-lg border border-solid border-[#dfdfb8] shadow-shadow-xs bg-[linear-gradient(180deg,rgba(247,247,237,1)_0%,rgba(240,240,221,1)_100%)] text-[#292929] font-['Geist',Helvetica] font-semibold text-sm md:text-base leading-6 h-auto">
+          <Button className="w-full rounded-lg border border-solid border-[#dfdfb8] px-4 font-['Geist',Helvetica] text-sm leading-6 text-[#292929] shadow-shadow-xs bg-[linear-gradient(180deg,rgba(247,247,237,1)_0%,rgba(240,240,221,1)_100%)] lg:w-auto md:px-5 md:text-base">
             BOOK A 30 MIN FREE STARTEGY CALL
           </Button>
         </div>

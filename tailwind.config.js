@@ -72,6 +72,8 @@ module.exports = {
           "Arial",
           "sans-serif",
         ],
+        "instrument-sans": ['"Instrument Sans"', "system-ui", "sans-serif"],
+        "instrument-serif": ['"Instrument Serif"', "Georgia", "serif"],
       },
       keyframes: {
         "accordion-down": {

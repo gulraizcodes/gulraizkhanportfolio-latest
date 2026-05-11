@@ -44,7 +44,7 @@ export const ProjectsShowcaseSection = (): JSX.Element => {
                 </h2>
               </div>
 
-              <Button className="w-full lg:w-auto h-[48px] px-4 md:px-5 py-3 rounded-lg border border-solid border-[#dfdfb8] shadow-shadow-xs bg-[linear-gradient(180deg,rgba(247,247,237,1)_0%,rgba(240,240,221,1)_100%)] text-[#292929] [font-family:'Geist',Helvetica] font-semibold text-sm md:text-base leading-6">
+              <Button className="w-full rounded-lg border border-solid border-[#dfdfb8] px-4 text-sm leading-6 text-[#292929] shadow-shadow-xs bg-[linear-gradient(180deg,rgba(247,247,237,1)_0%,rgba(240,240,221,1)_100%)] [font-family:'Geist',Helvetica] lg:w-auto md:px-5 md:text-base">
                 BOOK A 30 MIN FREE STARTEGY CALL
               </Button>
             </div>
@@ -53,12 +53,9 @@ export const ProjectsShowcaseSection = (): JSX.Element => {
               {caseStudyCards.map((card) => (
                 <div
                   key={card.id}
-                  className={`w-full max-w-[1240px] mx-auto rounded-2xl bg-[#f5f5f5] px-5 py-6 sm:px-6 md:px-8 md:py-8 lg:px-12 lg:py-12 sticky top-24 h-fit shadow-[0px_2px_12px_rgba(0,0,0,0.06)] ${
+                  className={`w-full max-w-[1240px] mx-auto rounded-2xl bg-[#f5f5f5] px-5 py-6 sm:px-6 md:px-8 md:py-8 lg:px-12 lg:py-12 h-fit shadow-[0px_2px_12px_rgba(0,0,0,0.06)] ${
                     card.id > 1 ? "mt-8 md:mt-10 lg:mt-12" : ""
                   }`}
-                  style={{
-                    zIndex: card.id,
-                  }}
                 >
                   <div className="flex flex-col lg:flex-row justify-end items-start gap-8 lg:gap-8 w-full h-fit [grid-template-columns:repeat(2,1fr)] [grid-template-rows:repeat(1,1fr)] [font-family:'Geist',Helvetica] text-[#36373a]">
                     <div className="flex flex-col gap-6 w-full md:max-w-[532px] lg:max-w-none lg:pt-2">
@@ -69,7 +66,7 @@ export const ProjectsShowcaseSection = (): JSX.Element => {
                           </span>
                         ) : (
                           <img
-                            className="w-[135.59px] h-auto object-contain shrink-0"
+                            className="w-[110px] h-auto object-contain shrink-0"
                             alt="Project logo"
                             src={card.logo}
                           />
@@ -151,7 +148,7 @@ export const ProjectsShowcaseSection = (): JSX.Element => {
 
                       <Button
                         type="button"
-                        className="w-fit px-5 py-3 h-auto rounded-lg border border-solid border-[#dfdfb8] shadow-shadow-xs bg-[linear-gradient(180deg,rgba(247,247,237,1)_0%,rgba(240,240,221,1)_100%)] text-black font-bold"
+                        className="w-fit rounded-lg border border-solid border-[#dfdfb8] px-5 font-bold text-black shadow-shadow-xs bg-[linear-gradient(180deg,rgba(247,247,237,1)_0%,rgba(240,240,221,1)_100%)]"
                         onClick={() => navigate(`/case-study/${card.id}`)}
                       >
                         VIEW CASE STUDY
@@ -160,7 +157,7 @@ export const ProjectsShowcaseSection = (): JSX.Element => {
 
                     {PROJECT_SHOWCASE_BY_CARD_ID[card.id] ? (
                       <img
-                        className="w-full max-w-[580px] h-[320px] md:h-[400px] lg:h-[461px] lg:w-[580px] lg:flex-shrink-0 rounded-2xl object-cover mx-auto"
+                        className="w-full min-w-0 max-w-none h-[320px] md:h-[400px] lg:h-[461px] lg:max-w-[580px] lg:w-[580px] lg:flex-shrink-0 rounded-2xl object-cover mx-auto"
                         alt="Project showcase"
                         src={PROJECT_SHOWCASE_BY_CARD_ID[card.id]}
                       />

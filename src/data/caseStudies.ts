@@ -14,13 +14,27 @@ export type CaseStudyCard = {
 export const projectLogoSrc = (cardId: number) =>
   `/src/images/project-logos/logo-${cardId}.svg`;
 
-/** Showcase art per card id; third card keeps previous showcase asset */
+/** Portfolio card id for EasyChef Pro (matches `getCaseStudyCards()` entry). */
+export const EASYCHEF_CASE_STUDY_CARD_ID = 5;
+
+/** Savari transport case study card id. */
+export const SAVARI_CASE_STUDY_CARD_ID = 1;
+
+/** Detection / security SaaS case study card id (see `getCaseStudyCards()`). */
+export const DETECTION_ENGINEERING_CASE_STUDY_CARD_ID = 2;
+
+/** AI platform / $1M round case study card id (dedicated hero + problem layout). */
+export const AI_PLATFORM_CASE_STUDY_CARD_ID = 3;
+/** Jones Road Beauty e-commerce case study card id. */
+export const JAMES_ROAD_CASE_STUDY_CARD_ID = 4;
+
+/** Showcase art per card id (responsive thumbnails in `case-study-images/All`). */
 export const PROJECT_SHOWCASE_BY_CARD_ID: Record<number, string | undefined> = {
-  1: "/src/images/project-images/project-1.webp",
-  2: "/src/images/project-images/image-1.webp",
-  3: "/savari-shots-webp",
-  4: "/src/images/project-images/project-4.webp",
-  5: "/src/images/project-images/project-5.webp",
+  1: "/src/images/case-study-images/All/savari-project-img.png",
+  2: "/src/images/case-study-images/All/1-nda-project-img.png",
+  3: "/src/images/case-study-images/All/2-nda-project-img.png",
+  4: "/src/images/case-study-images/All/jamesjones-project-img.png",
+  5: "/src/images/case-study-images/All/easychef-project-img.png",
 };
 
 export const CASE_STUDY_TAG_ICONS: Record<string, string> = {
@@ -33,7 +47,7 @@ export const CASE_STUDY_TAG_ICONS: Record<string, string> = {
 
 export function getCaseStudyCards(): CaseStudyCard[] {
   const baseCard = {
-    logo: projectLogoSrc(1),
+    logo: "/src/images/logo/Savari.svg",
     logoText: "",
     platforms: ["Web", "Mobile"],
     tags: ["Transport SaaS", "UX Research", "User Flows"],
@@ -52,7 +66,7 @@ export function getCaseStudyCards(): CaseStudyCard[] {
       return {
         id: index + 1,
         ...baseCard,
-        logo: projectLogoSrc(2),
+        logo: "/src/images/logo/nda-logo-1.png",
         platforms: ["Web"],
         tags: ["Cyber Security", "Interaction Design", "UX Research"],
         title:
@@ -71,7 +85,7 @@ export function getCaseStudyCards(): CaseStudyCard[] {
       return {
         id: index + 1,
         ...baseCard,
-        logo: projectLogoSrc(3),
+        logo: "/src/images/logo/nda-logo-2.png",
         platforms: ["Web"],
         tags: ["AL/ML", "User Personas", "UX Research"],
         title: "Designing The AI Platform That Helped Close A $1M Round",

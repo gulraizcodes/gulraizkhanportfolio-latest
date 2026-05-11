@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { Button } from "../../components/ui/button";
 import { AboutMeSection } from "./sections/AboutMeSection";
 import { ClientPartnershipsSection } from "./sections/ClientPartnershipsSection";
@@ -92,6 +93,15 @@ const scrolltoHash = (id: string) => {
 
 export const DesktopVersion = (): JSX.Element => {
   const scrollDir = useScrollDirection();
+  const location = useLocation();
+
+  useEffect(() => {
+    const state = location.state as { scrollTo?: string } | null;
+    if (state?.scrollTo) {
+      // Wait one frame so sections are laid out before smooth scroll.
+      window.requestAnimationFrame(() => scrolltoHash(state.scrollTo as string));
+    }
+  }, [location.state]);
 
   return (
     <div className="flex flex-col w-full items-start relative mx-auto 2xl:px-0 relative">
@@ -116,7 +126,7 @@ export const DesktopVersion = (): JSX.Element => {
                 <Button
                   key={index}
                   variant="ghost"
-                  className="px-1 py-0.5 h-auto"
+                  className="px-1"
                   onClick={() => scrolltoHash(item.key)}
                 >
                   <span className="[font-family:'Geist',Helvetica] font-normal text-foreground text-base">
@@ -128,8 +138,8 @@ export const DesktopVersion = (): JSX.Element => {
 
             <div className="flex items-center gap-8">
               {/* CTA Button */}
-              <Button className="px-5 py-3 h-auto rounded-lg border border-solid border-[#dfdfb8] shadow-shadow-xs bg-[linear-gradient(180deg,rgba(247,247,237,1)_0%,rgba(240,240,221,1)_100%)]">
-                <span className="[font-family:'Geist',Helvetica] font-semibold text-[#292929] text-base leading-6">
+              <Button className="rounded-lg border border-solid border-[#dfdfb8] px-5 shadow-shadow-xs bg-[linear-gradient(180deg,rgba(247,247,237,1)_0%,rgba(240,240,221,1)_100%)]">
+                <span className="[font-family:'Geist',Helvetica] font-bold text-[#292929] text-base leading-6">
                   HIRE ME
                 </span>
               </Button>
@@ -139,8 +149,8 @@ export const DesktopVersion = (): JSX.Element => {
           {/* Mobile menu button */}
           <div className="lg:hidden flex items-center gap-4">
             {/* Mobile CTA Button */}
-            <Button className="px-3 py-2 h-auto rounded-lg border border-solid border-[#dfdfb8] shadow-shadow-xs bg-[linear-gradient(180deg,rgba(247,247,237,1)_0%,rgba(240,240,221,1)_100%)]">
-              <span className="[font-family:'Geist',Helvetica] font-semibold text-[#292929] text-sm leading-5">
+            <Button className="rounded-lg border border-solid border-[#dfdfb8] px-3 shadow-shadow-xs bg-[linear-gradient(180deg,rgba(247,247,237,1)_0%,rgba(240,240,221,1)_100%)]">
+              <span className="[font-family:'Geist',Helvetica] font-bold text-[#292929] text-sm leading-5">
                 HIRE ME
               </span>
             </Button>

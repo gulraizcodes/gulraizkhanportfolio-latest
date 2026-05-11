@@ -82,7 +82,7 @@ export const AboutMeSection = (): JSX.Element => {
                 </h2>
               </div>
 
-              <Button className="w-full lg:w-auto h-[44px] md:h-[50px] px-4 md:px-5 py-3 md:py-3.5 rounded-xl border-t border-[#0a4530] shadow-[inset_0px_2px_2px_#ffffff40,0px_0px_0px_3px_#f7f7f7] bg-[linear-gradient(180deg,rgba(13,89,62,1)_0%,rgba(10,69,48,1)_100%)] text-basewhite font-semibold [font-family:'Geist',Helvetica] text-sm md:text-base">
+              <Button className="w-full rounded-xl border-t border-[#0a4530] px-4 text-basewhite shadow-[inset_0px_2px_2px_#ffffff40,0px_0px_0px_3px_#f7f7f7] bg-[linear-gradient(180deg,rgba(13,89,62,1)_0%,rgba(10,69,48,1)_100%)] [font-family:'Geist',Helvetica] text-sm lg:w-auto md:px-5 md:text-base">
                 BOOK FREE 30-MIN STRATEGY CALL
               </Button>
             </div>

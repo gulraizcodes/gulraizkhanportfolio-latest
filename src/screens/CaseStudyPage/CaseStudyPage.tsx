@@ -1,11 +1,98 @@
 import { useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import type { CaseStudyCard } from "../../data/caseStudies";
 import {
+  AI_PLATFORM_CASE_STUDY_CARD_ID,
+  DETECTION_ENGINEERING_CASE_STUDY_CARD_ID,
+  EASYCHEF_CASE_STUDY_CARD_ID,
   getCaseStudyById,
+  JAMES_ROAD_CASE_STUDY_CARD_ID,
   PROJECT_SHOWCASE_BY_CARD_ID,
+  SAVARI_CASE_STUDY_CARD_ID,
 } from "../../data/caseStudies";
-import { EasyChefProHeroFrame } from "./EasyChefProHeroFrame";
+import { Button } from "../../components/ui/button";
+import { ContactFormSection } from "../DesktopVersion/sections/ContactFormSection";
+import { FooterSection } from "../DesktopVersion/sections/FooterSection";
+import { CaseStudyBackToMainSection } from "./CaseStudyBackToMainSection";
+import { CaseStudyMoreProjectsSection } from "./CaseStudyMoreProjectsSection";
 import { JalsaaCaseStudy } from "./JalsaaCaseStudy";
+import {
+  SavariCaseStudyHero,
+  SavariClosingThought,
+  SavariDesignPrinciplePersonas,
+  SavariInformationArchitecture,
+  SavariResultsAndNext,
+  SavariScreenShowcases,
+} from "./SavariCaseStudy";
+import { AiPlatformCaseStudyOpening } from "./AiPlatformCaseStudyOpening";
+import { DetectionEngineeringCaseStudyMain } from "./DetectionEngineeringCaseStudyMain";
+import { JamesRoadCaseStudy } from "./JamesRoadCaseStudy/JamesRoadCaseStudy";
+
+function CaseStudyDefaultMainBody({ study }: { study: CaseStudyCard }): JSX.Element {
+  const showcaseSrc = PROJECT_SHOWCASE_BY_CARD_ID[study.id];
+  const isBeautyCaseStudy = study.id === 4;
+
+  return (
+    <main
+      className={`mx-auto w-full max-w-[920px] px-5 py-10 sm:px-6 md:py-14 lg:px-8 ${
+        isBeautyCaseStudy
+          ? "bg-[#1A1410] text-[#918D89] [font-family:'Geist',Helvetica] rounded-2xl"
+          : ""
+      }`}
+    >
+      <div className="flex flex-col gap-8 md:gap-10">
+        <div className="flex flex-wrap items-start justify-between gap-6">
+          {study.logoText ? (
+            <span
+              className={`text-3xl font-semibold tracking-[-0.04em] ${
+                isBeautyCaseStudy ? "text-[#C4956A]" : "text-[#2f2f2f]"
+              }`}
+            >
+              {study.logoText}
+            </span>
+          ) : (
+            <div className="aspect-[118/33] w-[135.59px] shrink-0">
+              <img className="h-full w-full object-contain object-left" alt="" src={study.logo} />
+            </div>
+          )}
+        </div>
+
+        <div className="flex flex-col gap-4">
+          <p className={`text-sm font-medium uppercase tracking-wide ${isBeautyCaseStudy ? "text-[#C4956A]" : "text-[#666666]"}`}>
+            Case study
+          </p>
+          <h1
+            className={`text-[28px] font-medium leading-[1.15] tracking-[-0.02em] md:text-[36px] lg:text-[40px] ${
+              isBeautyCaseStudy ? "text-[#C4956A]" : "text-[#333333]"
+            }`}
+          >
+            {study.title}
+          </h1>
+          <p className={`text-base font-medium leading-7 tracking-[-0.04em] md:text-lg ${isBeautyCaseStudy ? "text-[#918D89]" : "text-[#666666]"}`}>
+            {study.description}
+          </p>
+        </div>
+
+        <div className={`grid grid-cols-3 gap-4 border-y py-8 ${isBeautyCaseStudy ? "border-[#3A322C]" : "border-[#e5e5e5]"}`}>
+          {study.stats.map((stat) => (
+            <div className="flex flex-col gap-1" key={`case-${study.id}-${stat.label}`}>
+              <span className={`text-sm font-medium ${isBeautyCaseStudy ? "text-[#918D89]" : "text-[#4d4d4d]"}`}>{stat.label}</span>
+              <span className={`text-lg font-semibold ${isBeautyCaseStudy ? "text-[#C4956A]" : "text-[#333333]"}`}>{stat.value}</span>
+            </div>
+          ))}
+        </div>
+
+        {showcaseSrc ? (
+          <img
+            className="max-h-[520px] w-full rounded-2xl object-cover shadow-[0px_2px_12px_rgba(0,0,0,0.06)]"
+            alt={`${study.title} showcase`}
+            src={showcaseSrc}
+          />
+        ) : null}
+      </div>
+    </main>
+  );
+}
 
 export const CaseStudyPage = (): JSX.Element => {
   const { caseStudyId } = useParams();
@@ -27,38 +114,80 @@ export const CaseStudyPage = (): JSX.Element => {
     return null;
   }
 
-  if (study.id === 1) {
-    return (
-      <div className="min-h-screen w-full bg-background font-geist text-[#36373a]">
-        <header className="sticky top-0 z-[10] flex w-full items-center justify-center border-b border-[hsl(var(--border))] bg-background py-4 md:py-6">
-          <div className="container flex items-center justify-between gap-4 px-4 lg:px-0">
-            <button
+  const navItems = ["Services", "Case Studies", "Testimonials", "Who I Work With", "Pricing"];
+
+  const generalHeader = (
+    <header className="sticky top-0 z-[10] flex w-full items-center justify-center border-b border-[hsl(var(--border))] bg-background py-4 md:py-6 lg:py-4">
+      <div className="container flex w-full items-center justify-between px-4 lg:px-0">
+        <button
+          type="button"
+          aria-label="Go to home"
+          onClick={() => navigate("/")}
+          className="relative h-[35.33px] w-[36.42px] shrink-0 cursor-pointer rounded-sm border-0 bg-[url(/src/images/logo_main.svg)] bg-[length:100%_100%] bg-center bg-no-repeat p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        />
+
+        <div className="hidden items-center gap-16 lg:flex">
+          <nav className="flex items-center gap-6">
+            {navItems.map((label) => (
+              <Button
+                key={label}
+                type="button"
+                variant="ghost"
+                className="px-1"
+                onClick={() => navigate("/")}
+              >
+                <span className="[font-family:'Geist',Helvetica] text-base font-normal text-foreground">{label}</span>
+              </Button>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-8">
+            <Button
               type="button"
               onClick={() => navigate("/")}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-foreground hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="rounded-lg border border-solid border-[#dfdfb8] bg-[linear-gradient(180deg,rgba(247,247,237,1)_0%,rgba(240,240,221,1)_100%)] px-5 shadow-shadow-xs"
             >
-              ← Back to portfolio
-            </button>
-            <button
-              type="button"
-              aria-label="Go to home"
-              onClick={() => navigate("/")}
-              className="relative h-[35.33px] w-[36.42px] shrink-0 cursor-pointer border-0 bg-[url(/src/images/logo_main.svg)] bg-[length:100%_100%] bg-center bg-no-repeat p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            />
+              <span className="[font-family:'Geist',Helvetica] text-base font-bold leading-6 text-[#292929]">
+                HIRE ME
+              </span>
+            </Button>
           </div>
-        </header>
+        </div>
 
-        <JalsaaCaseStudy />
-
-        <div className="flex justify-center border-t border-[hsl(var(--border))] bg-background px-4 py-6">
-          <button
+        <div className="flex items-center gap-4 lg:hidden">
+          <Button
             type="button"
             onClick={() => navigate("/")}
-            className="rounded-lg border border-solid border-[#dfdfb8] bg-[linear-gradient(180deg,rgba(247,247,237,1)_0%,rgba(240,240,221,1)_100%)] px-5 py-3 text-sm font-semibold text-[#292929] shadow-shadow-xs hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="rounded-lg border border-solid border-[#dfdfb8] bg-[linear-gradient(180deg,rgba(247,247,237,1)_0%,rgba(240,240,221,1)_100%)] px-3 shadow-shadow-xs"
           >
-            View more projects
-          </button>
+            <span className="[font-family:'Geist',Helvetica] text-sm font-bold leading-5 text-[#292929]">HIRE ME</span>
+          </Button>
         </div>
+      </div>
+    </header>
+  );
+
+  if (study.id === SAVARI_CASE_STUDY_CARD_ID) {
+    return (
+      <div className="min-h-screen w-full bg-background font-geist text-[#36373a]">
+        {generalHeader}
+
+        <CaseStudyBackToMainSection />
+        <SavariCaseStudyHero />
+
+        <SavariDesignPrinciplePersonas />
+
+        <SavariInformationArchitecture />
+
+        <SavariScreenShowcases />
+
+        <SavariResultsAndNext />
+
+        <SavariClosingThought />
+
+        <CaseStudyMoreProjectsSection excludeCaseStudyIds={[SAVARI_CASE_STUDY_CARD_ID]} />
+        <ContactFormSection />
+        <FooterSection />
       </div>
     );
   }
@@ -66,121 +195,53 @@ export const CaseStudyPage = (): JSX.Element => {
   if (study.id === 5) {
     return (
       <div className="min-h-screen w-full bg-background [font-family:'Geist',Helvetica] text-[#36373a]">
-        <header className="sticky top-0 z-[10] flex w-full items-center justify-center border-b border-[hsl(var(--border))] bg-background py-4 md:py-6">
-          <div className="container flex items-center justify-between gap-4 px-4 lg:px-0">
-            <button
-              type="button"
-              onClick={() => navigate("/")}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-foreground hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              ← Back to portfolio
-            </button>
-            <button
-              type="button"
-              aria-label="Go to home"
-              onClick={() => navigate("/")}
-              className="relative h-[35.33px] w-[36.42px] shrink-0 cursor-pointer border-0 bg-[url(/src/images/logo_main.svg)] bg-[length:100%_100%] bg-center bg-no-repeat p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            />
-          </div>
-        </header>
+        {generalHeader}
 
-        <div className="w-full overflow-x-auto bg-white">
-          <div className="mx-auto flex min-h-[min(100vh,1080px)] min-w-[1400px] justify-center">
-            <EasyChefProHeroFrame />
-          </div>
-        </div>
+        <JalsaaCaseStudy />
 
-        <div className="flex justify-center border-t border-[hsl(var(--border))] bg-background px-4 py-6">
-          <button
-            type="button"
-            onClick={() => navigate("/")}
-            className="rounded-lg border border-solid border-[#dfdfb8] bg-[linear-gradient(180deg,rgba(247,247,237,1)_0%,rgba(240,240,221,1)_100%)] px-5 py-3 text-sm font-semibold text-[#292929] shadow-shadow-xs hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            View more projects
-          </button>
-        </div>
+        <CaseStudyMoreProjectsSection excludeCaseStudyIds={[EASYCHEF_CASE_STUDY_CARD_ID]} />
+        <ContactFormSection />
+        <FooterSection />
       </div>
     );
   }
 
-  const showcaseSrc = PROJECT_SHOWCASE_BY_CARD_ID[study.id];
+  if (study.id === JAMES_ROAD_CASE_STUDY_CARD_ID) {
+    return (
+      <div className="min-h-screen w-full bg-background [font-family:'Geist',Helvetica] text-[#36373a]">
+        {generalHeader}
+
+        <CaseStudyBackToMainSection />
+        <JamesRoadCaseStudy />
+
+        <CaseStudyMoreProjectsSection excludeCaseStudyIds={[JAMES_ROAD_CASE_STUDY_CARD_ID]} />
+        <ContactFormSection />
+        <FooterSection />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen w-full bg-background [font-family:'Geist',Helvetica] text-[#36373a]">
-      <header className="sticky top-0 z-[10] flex w-full items-center justify-center border-b border-[hsl(var(--border))] bg-background py-4 md:py-6">
-        <div className="container flex items-center justify-between gap-4 px-4 lg:px-0">
-          <button
-            type="button"
-            onClick={() => navigate("/")}
-            className="rounded-lg px-3 py-2 text-sm font-medium text-foreground hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            ← Back to portfolio
-          </button>
-          <button
-            type="button"
-            aria-label="Go to home"
-            onClick={() => navigate("/")}
-            className="relative h-[35.33px] w-[36.42px] shrink-0 cursor-pointer border-0 bg-[url(/src/images/logo_main.svg)] bg-[length:100%_100%] bg-center bg-no-repeat p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          />
-        </div>
-      </header>
+      {generalHeader}
 
-      <main className="mx-auto w-full max-w-[920px] px-5 py-10 sm:px-6 md:py-14 lg:px-8">
-        <div className="flex flex-col gap-8 md:gap-10">
-          <div className="flex flex-wrap items-start justify-between gap-6">
-            {study.logoText ? (
-              <span className="font-semibold text-[#2f2f2f] text-3xl tracking-[-0.04em]">
-                {study.logoText}
-              </span>
-            ) : (
-              <img
-                className="h-auto w-[135.59px] shrink-0 object-contain"
-                alt=""
-                src={study.logo}
-              />
-            )}
-          </div>
+      {study.id === DETECTION_ENGINEERING_CASE_STUDY_CARD_ID ? (
+        <>
+          <CaseStudyBackToMainSection />
+          <DetectionEngineeringCaseStudyMain study={study} />
+        </>
+      ) : study.id === AI_PLATFORM_CASE_STUDY_CARD_ID ? (
+        <>
+          <CaseStudyBackToMainSection />
+          <AiPlatformCaseStudyOpening />
+        </>
+      ) : (
+        <CaseStudyDefaultMainBody study={study} />
+      )}
 
-          <div className="flex flex-col gap-4">
-            <p className="text-sm font-medium uppercase tracking-wide text-[#666666]">
-              Case study
-            </p>
-            <h1 className="text-[28px] font-medium leading-[1.15] tracking-[-0.02em] text-[#333333] md:text-[36px] lg:text-[40px]">
-              {study.title}
-            </h1>
-            <p className="text-base font-medium leading-7 tracking-[-0.04em] text-[#666666] md:text-lg">
-              {study.description}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-3 gap-4 border-y border-[#e5e5e5] py-8">
-            {study.stats.map((stat) => (
-              <div className="flex flex-col gap-1" key={`case-${study.id}-${stat.label}`}>
-                <span className="text-sm font-medium text-[#4d4d4d]">{stat.label}</span>
-                <span className="text-lg font-semibold text-[#333333]">{stat.value}</span>
-              </div>
-            ))}
-          </div>
-
-          {showcaseSrc ? (
-            <img
-              className="w-full rounded-2xl object-cover shadow-[0px_2px_12px_rgba(0,0,0,0.06)] max-h-[520px]"
-              alt={`${study.title} showcase`}
-              src={showcaseSrc}
-            />
-          ) : null}
-
-          <div className="flex justify-start pb-8">
-            <button
-              type="button"
-              onClick={() => navigate("/")}
-              className="rounded-lg border border-solid border-[#dfdfb8] bg-[linear-gradient(180deg,rgba(247,247,237,1)_0%,rgba(240,240,221,1)_100%)] px-5 py-3 text-sm font-semibold text-[#292929] shadow-shadow-xs hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              View more projects
-            </button>
-          </div>
-        </div>
-      </main>
+      <CaseStudyMoreProjectsSection excludeCaseStudyIds={[study.id]} />
+      <ContactFormSection />
+      <FooterSection />
     </div>
   );
 };

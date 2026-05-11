@@ -27,6 +27,7 @@ import pageIcon from "../../../images/icons/4. Page.svg";
 import penIcon from "../../../images/icons/1. pen.svg";
 import theChatIcon from "../../../images/icons/the-chat.svg";
 import theResultsIcon from "../../../images/icons/the-results.svg";
+import { CaseStudyBackToMainSection } from "../CaseStudyBackToMainSection";
 
 const CONTACT_MAIL = "mailto:hello@gulraiz.design";
 
@@ -212,10 +213,16 @@ const deliverables: {
   },
 ];
 
-/** Case study hero + narrative sections for EasyChef Pro (routed via portfolio card id 1). */
-export function JalsaaCaseStudy(): JSX.Element {
+type JalsaaCaseStudyProps = {
+  showBackBar?: boolean;
+};
+
+/** Case study hero + narrative sections for EasyChef Pro (portfolio card id 5). */
+export function JalsaaCaseStudy({ showBackBar = true }: JalsaaCaseStudyProps): JSX.Element {
   return (
     <div className="min-h-screen bg-white font-geist text-[#1a1a1a]">
+      {showBackBar ? <CaseStudyBackToMainSection /> : null}
+
       <div className="grid min-h-[min(100vh,920px)] grid-cols-1 lg:grid-cols-2">
         <section className="relative flex flex-col justify-center px-6 py-14 md:px-14 lg:py-10 lg:pl-16 lg:pr-10">
           <div className="relative z-[1] mb-10">
