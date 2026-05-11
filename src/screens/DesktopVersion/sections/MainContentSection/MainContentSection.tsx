@@ -34,7 +34,7 @@ export const MainContentSection = (): JSX.Element => {
                   <img
                     className="w-5 h-5"
                     alt="Frame"
-                    src="/src/images/component_svg.svg"
+                    src="/images/component_svg.svg"
                   />
                   <span className="[font-family:'Geist',Helvetica] font-medium text-[#b3b3b3] text-base">
                     TESTIMONIALS

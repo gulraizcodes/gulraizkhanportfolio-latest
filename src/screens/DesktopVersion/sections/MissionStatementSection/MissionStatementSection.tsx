@@ -17,7 +17,7 @@ export const MissionStatementSection = (): JSX.Element => {
               <img
                 className="w-5 h-5"
                 alt="Mission icon"
-                src="/src/images/component_svg.svg"
+                src="/images/component_svg.svg"
               />
               <span className="font-medium text-white text-base font-['Geist',Helvetica]">
                 MISSION
@@ -81,7 +81,7 @@ export const MissionStatementSection = (): JSX.Element => {
               <img
                 className="w-[51px] h-[51px] shrink-0 rounded-[25.5px] bg-background object-cover"
                 alt="Gulraiz Khan"
-                src="/src/images/pfp.png"
+                src="/images/pfp.png"
               />
               <div className="flex flex-col items-start">
                 <h3 className="font-['Geist',Helvetica] font-medium text-white text-base md:text-lg leading-[24px] md:leading-[27px] uppercase">

@@ -116,7 +116,7 @@ export const DesktopVersion = (): JSX.Element => {
             type="button"
             aria-label="Scroll to top of page"
             onClick={() => scrolltoHash("hero")}
-            className="relative w-[36.42px] h-[35.33px] shrink-0 border-0 p-0 cursor-pointer bg-[url(/src/images/logo_main.svg)] bg-[length:100%_100%] bg-no-repeat bg-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="relative w-[36.42px] h-[35.33px] shrink-0 border-0 p-0 cursor-pointer bg-[url(/images/logo_main.svg)] bg-[length:100%_100%] bg-no-repeat bg-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           />
 
           <div className="hidden lg:flex items-center gap-16">

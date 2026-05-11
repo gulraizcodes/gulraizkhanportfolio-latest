@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="560" fill="none" viewBox="0 0 1440 560">
+  <defs>
+    <linearGradient id="sky" x1="720" x2="720" y1="0" y2="560" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FAFB"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="bus" x1="200" x2="1100" y1="380" y2="520" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9BBFD9" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#C9DCEE" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="560" fill="url(#sky)"/>
+  <ellipse cx="780" cy="520" rx="620" ry="120" fill="url(#bus)"/>
+  <path fill="#7EA8CC" fill-opacity="0.28" d="M220 410h760q28 0 48 18l72 62q14 12 33 12h140v52H232q-24 0-41.5-16T173 498v-50q0-22 15.5-36T223 398z"/>
+  <rect width="1440" height="560" fill="#FFFFFF" fill-opacity="0.55"/>
+</svg>

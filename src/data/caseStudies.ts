@@ -12,7 +12,7 @@ export type CaseStudyCard = {
 };
 
 export const projectLogoSrc = (cardId: number) =>
-  `/src/images/project-logos/logo-${cardId}.svg`;
+  `/images/project-logos/logo-${cardId}.svg`;
 
 /** Portfolio card id for EasyChef Pro (matches `getCaseStudyCards()` entry). */
 export const EASYCHEF_CASE_STUDY_CARD_ID = 5;
@@ -30,24 +30,24 @@ export const JAMES_ROAD_CASE_STUDY_CARD_ID = 4;
 
 /** Showcase art per card id (responsive thumbnails in `case-study-images/All`). */
 export const PROJECT_SHOWCASE_BY_CARD_ID: Record<number, string | undefined> = {
-  1: "/src/images/case-study-images/All/savari-project-img.png",
-  2: "/src/images/case-study-images/All/1-nda-project-img.png",
-  3: "/src/images/case-study-images/All/2-nda-project-img.png",
-  4: "/src/images/case-study-images/All/jamesjones-project-img.png",
-  5: "/src/images/case-study-images/All/easychef-project-img.png",
+  1: "/images/case-study-images/All/savari-project-img.png",
+  2: "/images/case-study-images/All/1-nda-project-img.png",
+  3: "/images/case-study-images/All/1-nda-project-img.png",
+  4: "/images/case-study-images/All/jamesjones-project-img.png",
+  5: "/images/case-study-images/All/easychef-project-img.png",
 };
 
 export const CASE_STUDY_TAG_ICONS: Record<string, string> = {
-  "Transport SaaS": "/src/images/icons/transport-saas.svg",
-  "Cyber Security": "/src/images/icons/cyber-security.svg",
-  "AL/ML": "/src/images/icons/robot-ai-ml.svg",
-  eCommerce: "/src/images/icons/cart.svg",
-  "Food Tech": "/src/images/icons/food-tech.svg",
+  "Transport SaaS": "/images/icons/transport-saas.svg",
+  "Cyber Security": "/images/icons/cyber-security.svg",
+  "AL/ML": "/images/icons/robot-ai-ml.svg",
+  eCommerce: "/images/icons/cart.svg",
+  "Food Tech": "/images/icons/food-tech.svg",
 };
 
 export function getCaseStudyCards(): CaseStudyCard[] {
   const baseCard = {
-    logo: "/src/images/logo/Savari.svg",
+    logo: "/images/logo/Savari.svg",
     logoText: "",
     platforms: ["Web", "Mobile"],
     tags: ["Transport SaaS", "UX Research", "User Flows"],
@@ -66,7 +66,7 @@ export function getCaseStudyCards(): CaseStudyCard[] {
       return {
         id: index + 1,
         ...baseCard,
-        logo: "/src/images/logo/nda-logo-1.png",
+        logo: "/images/logo/nda-logo-1.png",
         platforms: ["Web"],
         tags: ["Cyber Security", "Interaction Design", "UX Research"],
         title:
@@ -85,10 +85,11 @@ export function getCaseStudyCards(): CaseStudyCard[] {
       return {
         id: index + 1,
         ...baseCard,
-        logo: "/src/images/logo/nda-logo-2.png",
+        logo: "/images/logo/nda-logo-1.png",
         platforms: ["Web"],
-        tags: ["AL/ML", "User Personas", "UX Research"],
-        title: "Designing The AI Platform That Helped Close A $1M Round",
+        tags: ["Cyber Security", "Interaction Design", "UX Research"],
+        title:
+          "Full Product Redesign For A Detection Engineering Platform Used By Enterprise Security Teams",
         description:
           "End-to-end redesign of an enterprise AI platform covering model creation, memoryset editing, concept clustering, and a design system.",
         stats: [
@@ -145,4 +146,9 @@ export function getCaseStudyCards(): CaseStudyCard[] {
 
 export function getCaseStudyById(id: number): CaseStudyCard | undefined {
   return getCaseStudyCards().find((c) => c.id === id);
+}
+
+/** Homepage and “more projects” grids omit the detection-engineering card while `/case-study/2` stays valid. */
+export function getPortfolioCaseStudyCards(): CaseStudyCard[] {
+  return getCaseStudyCards().filter((c) => c.id !== DETECTION_ENGINEERING_CASE_STUDY_CARD_ID);
 }

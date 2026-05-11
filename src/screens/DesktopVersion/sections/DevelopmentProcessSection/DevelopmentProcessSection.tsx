@@ -38,7 +38,7 @@ export const DevelopmentProcessSection = (): JSX.Element => {
                   <img
                     className="relative w-5 h-5"
                     alt="Frame"
-                    src="/src/images/component_svg.svg"
+                    src="/images/component_svg.svg"
                   />
                   <div className="relative w-fit mt-[-1.00px] [font-family:'Geist',Helvetica] font-medium text-[#b3b3b3] text-base text-center tracking-[0] leading-[normal]">
                     PROCESS

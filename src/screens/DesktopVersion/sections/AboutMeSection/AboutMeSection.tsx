@@ -64,7 +64,7 @@ export const AboutMeSection = (): JSX.Element => {
                   <img
                     className="w-5 h-5"
                     alt="Frame"
-                    src="/src/images/component_svg.svg"
+                    src="/images/component_svg.svg"
                   />
                   <span className="font-medium text-[#b3b3b3] text-base [font-family:'Geist',Helvetica]">
                     ABOUT ME
@@ -96,7 +96,7 @@ export const AboutMeSection = (): JSX.Element => {
                     <img
                       className="w-5 h-5"
                       alt="Frame"
-                      src=" /src/images/real_experience_svg.svg"
+                      src=" /images/real_experience_svg.svg"
                     />
                     <span className="flex-1 [font-family:'Geist',Helvetica] font-normal text-foreground text-base tracking-[-0.32px] leading-[20.8px]">
                       {cards[0].category}
@@ -119,7 +119,7 @@ export const AboutMeSection = (): JSX.Element => {
                     <img
                       className="w-5 h-5"
                       alt="Frame"
-                      src=" /src/images/design_partner_svg.svg"
+                      src=" /images/design_partner_svg.svg"
                     />
                     <span className="flex-1 [font-family:'Geist',Helvetica] font-normal text-foreground text-base tracking-[-0.32px] leading-[20.8px]">
                       {cards[1].category}
@@ -142,7 +142,7 @@ export const AboutMeSection = (): JSX.Element => {
                     <img
                       className="w-5 h-5"
                       alt="Frame"
-                      src="src/images/client_trust_svg.svg"
+                      src="/images/client_trust_svg.svg"
                     />
                     <span className="flex-1 [font-family:'Geist',Helvetica] font-normal text-foreground text-base tracking-[-0.32px] leading-[20.8px]">
                       {cards[2].category}
@@ -165,7 +165,7 @@ export const AboutMeSection = (): JSX.Element => {
                     <img
                       className="w-5 h-5"
                       alt="Frame"
-                      src="src/images/projects_delivered_svg.svg"
+                      src="/images/projects_delivered_svg.svg"
                     />
                     <span className="flex-1 [font-family:'Geist',Helvetica] font-normal text-foreground text-base tracking-[-0.32px] leading-[20.8px]">
                       {cards[3].category}
@@ -188,7 +188,7 @@ export const AboutMeSection = (): JSX.Element => {
                     <img
                       className="w-5 h-5"
                       alt="Frame"
-                      src="src/images/global_reach_svg.svg"
+                      src="/images/global_reach_svg.svg"
                     />
                     <span className="flex-1 [font-family:'Geist',Helvetica] font-normal text-foreground text-base tracking-[-0.32px] leading-[20.8px]">
                       {cards[4].category}

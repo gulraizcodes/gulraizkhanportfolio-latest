@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 
 import {
-  getCaseStudyCards,
+  getPortfolioCaseStudyCards,
   PROJECT_SHOWCASE_BY_CARD_ID,
 } from "../../data/caseStudies";
 
@@ -19,7 +19,7 @@ export function CaseStudyMoreProjectsSection({
   const excluded = new Set(
     excludeCaseStudyIds.map((id) => Number(id)).filter((n) => Number.isFinite(n)),
   );
-  const cards = getCaseStudyCards().filter((c) => !excluded.has(Number(c.id)));
+  const cards = getPortfolioCaseStudyCards().filter((c) => !excluded.has(Number(c.id)));
 
   if (cards.length === 0) {
     return <></>;
@@ -37,7 +37,7 @@ export function CaseStudyMoreProjectsSection({
               <img
                 className="h-5 w-5"
                 alt=""
-                src="/src/images/component_svg.svg"
+                src="/images/component_svg.svg"
                 aria-hidden
               />
               <span className="[font-family:'Geist',Helvetica] text-sm font-medium text-[#666666]">
@@ -81,7 +81,7 @@ export function CaseStudyMoreProjectsSection({
                       )}
                       <div className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-[#efefef] px-2.5 py-1.5 shadow-[0px_2px_4px_rgba(0,0,0,0.06)] sm:px-3 sm:py-2">
                         <img
-                          src="/src/images/icons/web-desktop.svg"
+                          src="/images/icons/web-desktop.svg"
                           alt=""
                           className="h-3.5 w-3.5"
                           aria-hidden
@@ -91,7 +91,7 @@ export function CaseStudyMoreProjectsSection({
                           <>
                             <span className="text-xs text-[#787878]">•</span>
                             <img
-                              src="/src/images/icons/mobile.svg"
+                              src="/images/icons/mobile.svg"
                               alt=""
                               className="h-3.5 w-3.5"
                               aria-hidden

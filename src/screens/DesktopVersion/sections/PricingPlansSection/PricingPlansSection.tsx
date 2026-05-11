@@ -40,7 +40,7 @@ export const PricingPlansSection = (): JSX.Element => {
                   <img
                     className="w-5 h-5"
                     alt="Frame"
-                    src="/src/images/component_svg.svg"
+                    src="/images/component_svg.svg"
                   />
                   <div className="[font-family:'Geist',Helvetica] font-medium text-[#b3b3b3] text-base">
                     PRICING
@@ -119,7 +119,7 @@ export const PricingPlansSection = (): JSX.Element => {
                     <div className="flex flex-col gap-1.5">
                       {monthlyRetainerFeatures.map((feature, index) => (
                         <div key={index} className="flex items-center gap-2.5">
-                          <div className="w-6 h-[23.64px] bg-[url(/src/images/bullet_point_svg.svg)] bg-[100%_100%] shrink-0" />
+                          <div className="w-6 h-[23.64px] bg-[url(/images/bullet_point_svg.svg)] bg-[100%_100%] shrink-0" />
                           <p className="[font-family:'Geist',Helvetica] font-normal text-white text-sm md:text-base tracking-[-0.28px] md:tracking-[-0.32px] leading-[22.4px] md:leading-[25.6px]">
                             {feature}
                           </p>
@@ -166,7 +166,7 @@ export const PricingPlansSection = (): JSX.Element => {
                     <div className="flex flex-col gap-1.5">
                       {customProjectFeatures.map((feature, index) => (
                         <div key={index} className="flex items-center gap-2.5">
-                          <div className="w-6 h-[23.64px] bg-[url(/src/images/bullet_point_svg.svg)] bg-[100%_100%] shrink-0" />
+                          <div className="w-6 h-[23.64px] bg-[url(/images/bullet_point_svg.svg)] bg-[100%_100%] shrink-0" />
                           <p className="[font-family:'Geist',Helvetica] font-normal text-foreground text-sm md:text-base tracking-[-0.28px] md:tracking-[-0.32px] leading-[22.4px] md:leading-[25.6px]">
                             {feature}
                           </p>

@@ -19,15 +19,15 @@ export const JamesRoadCaseStudy = (): JSX.Element => {
     },
   ];
   const jamesJonesImages = [
-    "/src/images/case-study-images/JamesJones/1.png",
-    "/src/images/case-study-images/JamesJones/2.png",
-    "/src/images/case-study-images/JamesJones/3.png",
-    "/src/images/case-study-images/JamesJones/4.png",
-    "/src/images/case-study-images/JamesJones/5.png",
-    "/src/images/case-study-images/JamesJones/6.png",
-    "/src/images/case-study-images/JamesJones/7.png",
-    "/src/images/case-study-images/JamesJones/8.png",
-    "/src/images/case-study-images/JamesJones/9.png",
+    "/images/case-study-images/JamesJones/1.png",
+    "/images/case-study-images/JamesJones/2.png",
+    "/images/case-study-images/JamesJones/3.png",
+    "/images/case-study-images/JamesJones/4.png",
+    "/images/case-study-images/JamesJones/5.png",
+    "/images/case-study-images/JamesJones/6.png",
+    "/images/case-study-images/JamesJones/7.png",
+    "/images/case-study-images/JamesJones/8.png",
+    "/images/case-study-images/JamesJones/9.png",
   ];
   const auditIssues = [
     {

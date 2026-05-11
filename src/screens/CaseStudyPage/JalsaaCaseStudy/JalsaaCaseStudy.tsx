@@ -20,7 +20,6 @@ import easyChefOnboardingStep1 from "../../../images/case-study-images/easychef/
 import easyChefOnboardingStep2 from "../../../images/case-study-images/easychef/onborading-step-2.png";
 import easyChefOnboardingStep3 from "../../../images/case-study-images/easychef/onborading-step-3.png";
 import easyChefOnboardingStep4 from "../../../images/case-study-images/easychef/onborading-step-4.png";
-import easyChefVideoCall from "../../../images/case-study-images/easychef/video-call.png";
 import easyChefWireframes from "../../../images/case-study-images/easychef/wireframes.png";
 import designSystemIcon from "../../../images/icons/2. DS.svg";
 import pageIcon from "../../../images/icons/4. Page.svg";
@@ -227,7 +226,7 @@ export function JalsaaCaseStudy({ showBackBar = true }: JalsaaCaseStudyProps): J
         <section className="relative flex flex-col justify-center px-6 py-14 md:px-14 lg:py-10 lg:pl-16 lg:pr-10">
           <div className="relative z-[1] mb-10">
             <img
-              src="/src/images/logo/easychefpro.svg"
+              src="/images/logo/easychefpro.svg"
               alt="EasyChef Pro"
               className="h-8 w-auto md:h-9"
               width={170}
@@ -439,13 +438,6 @@ export function JalsaaCaseStudy({ showBackBar = true }: JalsaaCaseStudyProps): J
             These early sessions provided the critical foundation for all subsequent design decisions and ensured complete
             alignment throughout the project.
           </p>
-          <img
-            src={easyChefVideoCall}
-            alt="Video call during discovery meetings and alignment with the founder"
-            className="mt-10 w-full rounded-2xl border border-[#EEEEEE]"
-            loading="lazy"
-            decoding="async"
-          />
 
           <div className="mt-12 flex flex-col border-t border-[#EEEEEE] pt-0">
             <div className="flex items-center gap-2.5">

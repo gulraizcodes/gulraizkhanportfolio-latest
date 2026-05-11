@@ -7,7 +7,7 @@ export const HeroBannerSection = (): JSX.Element => {
     <section className="w-full bg-background py-12 md:py-16 lg:py-20 scroll-mt-10">
       <div className="container px-4 lg:px-0 bg-[#f7f7f7] rounded-[24px] md:rounded-[32px] overflow-hidden">
         <SectionAnimationWrapper>
-          <div className="md:bg-[url(/src/images/banner_cover.png)] bg-no-repeat bg-contain m-2 w-[calc(100%-16px)] bg-center py-16 md:py-24 lg:py-32">
+          <div className="md:bg-[url(/images/banner_cover.png)] bg-no-repeat bg-contain m-2 w-[calc(100%-16px)] bg-center py-16 md:py-24 lg:py-32">
             <div className="flex flex-col items-center gap-4 md:gap-5 max-w-[562px] mx-auto">
               <BlurText
                 text="Transform Your Saas Idea Into A Launch-ready Product With Fast, Clear, And Growth-focused Design."

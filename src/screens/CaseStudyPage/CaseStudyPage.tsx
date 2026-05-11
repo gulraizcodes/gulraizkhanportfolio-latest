@@ -24,7 +24,6 @@ import {
   SavariResultsAndNext,
   SavariScreenShowcases,
 } from "./SavariCaseStudy";
-import { AiPlatformCaseStudyOpening } from "./AiPlatformCaseStudyOpening";
 import { DetectionEngineeringCaseStudyMain } from "./DetectionEngineeringCaseStudyMain";
 import { JamesRoadCaseStudy } from "./JamesRoadCaseStudy/JamesRoadCaseStudy";
 
@@ -123,7 +122,7 @@ export const CaseStudyPage = (): JSX.Element => {
           type="button"
           aria-label="Go to home"
           onClick={() => navigate("/")}
-          className="relative h-[35.33px] w-[36.42px] shrink-0 cursor-pointer rounded-sm border-0 bg-[url(/src/images/logo_main.svg)] bg-[length:100%_100%] bg-center bg-no-repeat p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="relative h-[35.33px] w-[36.42px] shrink-0 cursor-pointer rounded-sm border-0 bg-[url(/images/logo_main.svg)] bg-[length:100%_100%] bg-center bg-no-repeat p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         />
 
         <div className="hidden items-center gap-16 lg:flex">
@@ -225,15 +224,11 @@ export const CaseStudyPage = (): JSX.Element => {
     <div className="min-h-screen w-full bg-background [font-family:'Geist',Helvetica] text-[#36373a]">
       {generalHeader}
 
-      {study.id === DETECTION_ENGINEERING_CASE_STUDY_CARD_ID ? (
+      {study.id === DETECTION_ENGINEERING_CASE_STUDY_CARD_ID ||
+      study.id === AI_PLATFORM_CASE_STUDY_CARD_ID ? (
         <>
           <CaseStudyBackToMainSection />
           <DetectionEngineeringCaseStudyMain study={study} />
-        </>
-      ) : study.id === AI_PLATFORM_CASE_STUDY_CARD_ID ? (
-        <>
-          <CaseStudyBackToMainSection />
-          <AiPlatformCaseStudyOpening />
         </>
       ) : (
         <CaseStudyDefaultMainBody study={study} />

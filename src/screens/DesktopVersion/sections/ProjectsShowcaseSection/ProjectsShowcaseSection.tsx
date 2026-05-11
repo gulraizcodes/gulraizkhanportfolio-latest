@@ -2,7 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { Button } from "../../../../components/ui/button";
 import {
   CASE_STUDY_TAG_ICONS,
-  getCaseStudyCards,
+  getPortfolioCaseStudyCards,
   PROJECT_SHOWCASE_BY_CARD_ID,
 } from "../../../../data/caseStudies";
 import { navItemMap } from "../../DesktopVersion";
@@ -10,7 +10,7 @@ import { SectionAnimationWrapper } from "../../../../components/AnimatedContent/
 
 export const ProjectsShowcaseSection = (): JSX.Element => {
   const navigate = useNavigate();
-  const caseStudyCards = getCaseStudyCards();
+  const caseStudyCards = getPortfolioCaseStudyCards();
 
   return (
     <section
@@ -26,7 +26,7 @@ export const ProjectsShowcaseSection = (): JSX.Element => {
                   <img
                     className="w-5 h-5"
                     alt="Frame"
-                    src="/src/images/component_svg.svg"
+                    src="/images/component_svg.svg"
                   />
                   <span className="text-[#f7f7f7] [font-family:'Geist',Helvetica] font-medium text-base">
                     PROJECTS
@@ -49,13 +49,11 @@ export const ProjectsShowcaseSection = (): JSX.Element => {
               </Button>
             </div>
 
-            <div className="w-full flex flex-col gap-4">
+            <div className="w-full flex flex-col gap-8">
               {caseStudyCards.map((card) => (
                 <div
                   key={card.id}
-                  className={`w-full max-w-[1240px] mx-auto rounded-2xl bg-[#f5f5f5] px-5 py-6 sm:px-6 md:px-8 md:py-8 lg:px-12 lg:py-12 h-fit shadow-[0px_2px_12px_rgba(0,0,0,0.06)] ${
-                    card.id > 1 ? "mt-8 md:mt-10 lg:mt-12" : ""
-                  }`}
+                  className="w-full max-w-[1240px] mx-auto rounded-2xl bg-[#f5f5f5] px-5 py-6 sm:px-6 md:px-8 md:py-8 lg:px-12 lg:py-12 h-fit shadow-[0px_2px_12px_rgba(0,0,0,0.06)]"
                 >
                   <div className="flex flex-col lg:flex-row justify-end items-start gap-8 lg:gap-8 w-full h-fit [grid-template-columns:repeat(2,1fr)] [grid-template-rows:repeat(1,1fr)] [font-family:'Geist',Helvetica] text-[#36373a]">
                     <div className="flex flex-col gap-6 w-full md:max-w-[532px] lg:max-w-none lg:pt-2">
@@ -73,7 +71,7 @@ export const ProjectsShowcaseSection = (): JSX.Element => {
                         )}
                         <div className="inline-flex items-center gap-2 rounded-lg bg-[#efefef] px-3 py-2 shadow-[0px_2px_4px_rgba(0,0,0,0.06)]">
                           <img
-                            src="/src/images/icons/web-desktop.svg"
+                            src="/images/icons/web-desktop.svg"
                             alt=""
                             className="w-3.5 h-3.5"
                             aria-hidden="true"
@@ -85,7 +83,7 @@ export const ProjectsShowcaseSection = (): JSX.Element => {
                             <>
                               <span className="text-[#787878] text-xs">•</span>
                               <img
-                                src="/src/images/icons/mobile.svg"
+                                src="/images/icons/mobile.svg"
                                 alt=""
                                 className="w-3.5 h-3.5"
                                 aria-hidden="true"
@@ -114,7 +112,7 @@ export const ProjectsShowcaseSection = (): JSX.Element => {
                             </span>
                             {tagIndex === 0 && (
                               <img
-                                src="/src/images/icons/dash.svg"
+                                src="/images/icons/dash.svg"
                                 alt=""
                                 className="h-4 w-4"
                                 aria-hidden="true"

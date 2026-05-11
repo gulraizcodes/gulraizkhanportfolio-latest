@@ -7,14 +7,14 @@ export const ClientPartnershipsSection = (): JSX.Element => {
   // Client type data for mapping
   const clientTypes = [
     {
-      icon: "/src/images/startup_teams_svg.svg",
+      icon: "/images/startup_teams_svg.svg",
       title: "STARTUP TEAMS",
       subtitle: "Moving Fast And Wearing Multiple Hats",
       description:
         "I Simplify Design Decisions So Your Team Can Build, Test, And Grow Faster.",
     },
     {
-      icon: "/src/images/solo_tech_founder_svg.svg",
+      icon: "/images/solo_tech_founder_svg.svg",
       isImage: true,
       title: "SOLO TECH FOUNDERS",
       subtitle: "You Can Build, But Need Strong Design",
@@ -22,7 +22,7 @@ export const ClientPartnershipsSection = (): JSX.Element => {
         "I Turn Your Logic Into Intuitive User Experiences That Make Sense Instantly.",
     },
     {
-      icon: "/src/images/saas_founders_svg.svg",
+      icon: "/images/saas_founders_svg.svg",
       isBackground: true,
       title: "SAAS FOUNDERS",
       subtitle: "Building Something From 0 To 1",
@@ -30,14 +30,14 @@ export const ClientPartnershipsSection = (): JSX.Element => {
         "I Turn Early-stage Ideas Into Launch-ready, Scalable, And Usable Product Experiences.",
     },
     {
-      icon: "src/images/product_managers_svg.svg",
+      icon: "/images/product_managers_svg.svg",
       title: "PRODUCT MANAGERS",
       subtitle: "Need Execution Without Hand-holding",
       description:
         "I Deliver Clean Design Systems, Flows, And Files That Your Devs Can Ship Easily.",
     },
     {
-      icon: "/src/images/early_state_startups.svg",
+      icon: "/images/early_state_startups.svg",
       isImage: true,
       iconStyles: "w-[25px] h-[31px] left-[3px] absolute top-0",
       title: "EARLY-STAGE STARTUPS",
@@ -46,7 +46,7 @@ export const ClientPartnershipsSection = (): JSX.Element => {
         "I Bring Clarity, Structure, And Speed To Help You Move From Chaos To Launch.",
     },
     {
-      icon: "/src/images/remote_product_teams.svg",
+      icon: "/images/remote_product_teams.svg",
       title: "REMOTE PRODUCT TEAMS",
       subtitle: "Async-first And Globally Distributed",
       description:
@@ -68,7 +68,7 @@ export const ClientPartnershipsSection = (): JSX.Element => {
                 <img
                   className="w-5 h-5"
                   alt="Frame"
-                  src="/src/images/component_svg.svg"
+                  src="/images/component_svg.svg"
                 />
                 <div className="font-medium text-[#b3b3b3] text-base [font-family:'Geist',Helvetica]">
                   WHO I WORK WITH

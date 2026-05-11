@@ -7,49 +7,49 @@ export const ServicesOfferedSection = (): JSX.Element => {
   // Service card data for mapping
   const serviceCards = [
     {
-      icon: "/src/images/high_converting_svg.svg",
+      icon: "/images/high_converting_svg.svg",
       title: "High-converting Landing Page Design",
       description:
         "Design Responsive Landing Pages In Framer Focusing on Conversions, Performance, and UX. ",
     },
     {
-      icon: "/src/images/end-to-end_svg.svg",
+      icon: "/images/end-to-end_svg.svg",
       title: "End-to-End MVP UX/UI Design",
       description:
         "Create Ux/ui Designs For Saas Mvps, Including Wireframes And Dev-ready Figma Files For Startups.",
     },
     {
-      icon: "src/images/scalable_design_system.svg",
+      icon: "/images/scalable_design_system.svg",
       title: "Scalable Design Systems In Figma",
       description:
         "Develop Reusable Components And Styles In Figma For Consistent Design Across Scaling Teams.",
     },
     {
-      icon: "/src/images/framer_svg.svg",
+      icon: "/images/framer_svg.svg",
       title: "Framer Website Development",
       description:
         "Convert Figma Designs Into Responsive Framer Websites With Cms Setup And Mobile-first Layouts.",
     },
     {
-      icon: "/src/images/product_strategy_svg.svg",
+      icon: "/images/product_strategy_svg.svg",
       title: "Product Strategy And UX Consulting",
       description:
         "Collaborate Async To Improve UX Flow And Product Structure For Founders Needing Design Direction.",
     },
     {
-      icon: "/src/images/conversion_focused_svg.svg",
+      icon: "/images/conversion_focused_svg.svg",
       title: "Conversion-focused Website Copywriting",
       description:
         "Write Clear, Persuasive Copy For Landing Pages That Drive Signups, Demos, Or Sales.",
     },
     {
-      icon: "/src/images/ux_review_svg.svg",
+      icon: "/images/ux_review_svg.svg",
       title: "UX Review And Improvement Plan",
       description:
         "Audit Products/mvps With Loom Walkthroughs And Figma Comments To Enhance Usability And Flow.",
     },
     {
-      icon: "/src/images/pitch_deck_presentation_svg.svg",
+      icon: "/images/pitch_deck_presentation_svg.svg",
       title: "Pitch Deck Presentation",
       description:
         "Design Investor-ready Visuals And Mockups For Pitch Decks And Fundraising.",
@@ -70,7 +70,7 @@ export const ServicesOfferedSection = (): JSX.Element => {
                   <img
                     className="w-5 h-5"
                     alt="Frame"
-                    src="/src/images/component_svg.svg"
+                    src="/images/component_svg.svg"
                   />
                   <div className="text-[#b3b3b3] [font-family:'Geist',Helvetica] font-medium text-base text-center">
                     SERVICES

@@ -132,7 +132,7 @@ export function SavariDesignPrinciplePersonas(): JSX.Element {
           <div className="relative max-w-4xl">
             <h2
               id="savari-design-principle-heading"
-              className="text-balance text-2xl font-bold leading-snug tracking-tight text-white md:text-3xl lg:text-[clamp(1.75rem,3.2vw,2.35rem)]"
+              className="text-balance text-[32px] font-normal leading-snug tracking-tight text-white"
             >
               Transport Operators Don&apos;t Want Powerful Software. They Want Software That Disappears, And Lets Them
               Run Their Business.

@@ -5,21 +5,21 @@ import { Card, CardContent } from "../../../../components/ui/card";
 
 const ff = "[font-family:'Geist',Helvetica]";
 
-/** Laptop / product mock — `src/images/project-images/footer-image.png` */
-const FOOTER_IMAGE = "/src/images/project-images/footer-image.png";
+/** Laptop / product mock — `/images/project-images/footer-image.png` */
+const FOOTER_IMAGE = "/images/project-images/footer-image.png";
 
 /** Gradient “gulraiz” wordmark below the footer card row */
-const FOOTER_GRADIENT = "/src/images/footer-gradient.svg";
+const FOOTER_GRADIENT = "/images/footer-gradient.svg";
 
 export const FooterSection = (): JSX.Element => {
   const socialMediaLinks = [
-    { src: "/src/images/facebook_svg.svg", alt: "Facebook" },
-    { src: "/src/images/dribbble_svg.svg", alt: "Dribbble" },
-    { src: "/src/images/figma_svg.svg", alt: "Figma" },
-    { src: "/src/images/Instagram_svg.svg", alt: "Instagram" },
-    { src: "/src/images/linkedin_svg.svg", alt: "LinkedIn" },
-    { src: "/src/images/X_svg.svg", alt: "Twitter" },
-    { src: "/src/images/youtube_svg.svg", alt: "YouTube" },
+    { src: "/images/facebook_svg.svg", alt: "Facebook" },
+    { src: "/images/dribbble_svg.svg", alt: "Dribbble" },
+    { src: "/images/figma_svg.svg", alt: "Figma" },
+    { src: "/images/Instagram_svg.svg", alt: "Instagram" },
+    { src: "/images/linkedin_svg.svg", alt: "LinkedIn" },
+    { src: "/images/X_svg.svg", alt: "Twitter" },
+    { src: "/images/youtube_svg.svg", alt: "YouTube" },
   ];
 
   return (
@@ -31,7 +31,7 @@ export const FooterSection = (): JSX.Element => {
             <div className="container flex flex-col justify-between gap-6 px-4 py-8 md:py-10 lg:flex-row lg:items-center lg:px-0">
               <div className="flex max-w-[466px] flex-col justify-center gap-4">
                 <div className="flex items-center gap-2.5">
-                  <img className="h-5 w-5 shrink-0" alt="" src="/src/images/component_svg.svg" decoding="async" />
+                  <img className="h-5 w-5 shrink-0" alt="" src="/images/component_svg.svg" decoding="async" />
                   <p className="text-sm font-medium text-white md:text-base">SCROLLED THIS FAR? LET&apos;S TALK</p>
                 </div>
 
@@ -62,7 +62,7 @@ export const FooterSection = (): JSX.Element => {
                     <div className="flex w-full flex-col gap-4">
                       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
                         <Avatar className="h-[55px] w-[55px] shrink-0 rounded-full bg-[#d9d9d9]">
-                          <AvatarImage className="object-cover" alt="Gulraiz Khan" src="/src/images/pfp.png" />
+                          <AvatarImage className="object-cover" alt="Gulraiz Khan" src="/images/pfp.png" />
                         </Avatar>
                         <div className="flex flex-col gap-[3px]">
                           <p className="text-xl font-medium text-white md:text-2xl">Gulraiz Khan</p>

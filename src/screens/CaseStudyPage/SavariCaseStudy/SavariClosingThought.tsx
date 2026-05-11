@@ -2,7 +2,7 @@ import { Calendar } from "lucide-react";
 import { Button } from "../../../components/ui/button";
 
 const ff = "[font-family:'Geist',Helvetica]";
-const SAVARI_CLOSING_BG = "/src/images/case-study-images/savari/savari-hero-bg.svg";
+const SAVARI_CLOSING_BG = "/images/case-study-images/savari/savari-hero-bg.svg";
 const BOOKING_HREF = "mailto:hello@gulraiz.design";
 
 export function SavariClosingThought(): JSX.Element {
