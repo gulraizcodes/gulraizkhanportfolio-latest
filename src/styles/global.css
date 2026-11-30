@@ -1,0 +1,20 @@
+@font-face {
+  font-family: "Geist Pixel";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/GeistPixel-Square.woff2") format("woff2");
+}
+
+body { margin: 0; background: rgb(249, 249, 246); }
+a { color: rgb(61, 67, 255); }
+a:hover { color: rgb(32, 33, 30); }
+
+/* Two designs are server-rendered; show the one that fits before JS picks it. */
+@media (max-width: 899.98px) {
+  body { background: rgb(232, 232, 226); }
+  [data-site="desktop"] { display: none; }
+}
+@media (min-width: 900px) {
+  [data-site="mobile"] { display: none; }
+}

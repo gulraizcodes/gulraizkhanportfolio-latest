@@ -1,25 +1,32 @@
-# CODING AGENTS: READ THIS FIRST
+# gulraiz. — portfolio (Astro)
 
-This is a **handoff bundle** from Claude Design (claude.ai/design).
+Astro build of the "Portfolio Site Desktop" and "Portfolio Site Mobile" designs from Claude Design
+(the original handoff is in `project/`, `chats/` and `HANDOFF.md`).
 
-A user mocked up designs in HTML/CSS/JS using an AI design tool, then exported this bundle so a coding agent can implement the designs for real.
+```sh
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # static site in dist/
+```
 
-## What you should do — IMPORTANT
+## How it's put together
 
-**Read the chat transcripts first.** There are 2 chat transcript(s) in `chats/`. The transcripts show the full back-and-forth between the user and the design assistant — they tell you **what the user actually wants** and **where they landed** after iterating. Don't skip them. The final HTML files are the output, but the chat is where the intent lives.
+- `src/pages/index.astro` renders both designs. Below **900px** wide the 390px mobile design is used,
+  above it the 1440px desktop design; each scales down to fit narrower windows, as in the prototype.
+  The breakpoint is `MOBILE_BREAKPOINT` in `src/scripts/site.js` (and the media queries in
+  `src/styles/global.css`).
+- `src/components/desktop/*` and `src/components/mobile/*` are the page sections (Nav, Hero, Experience,
+  SelectedWork, About, Pricing, Faq, Footer). Their markup and inline styles are taken verbatim from the
+  design so the result matches it pixel for pixel.
+- `src/styles/pseudo.css` holds the hover / pressed / focus states from the design.
+- `src/scripts/site.js` is the client runtime: the ASCII canvases (hero, seams, About building, footer),
+  the pixel-dissolve preloader, Lenis smooth scrolling, scroll reveals, nav join, roaming agents,
+  testimonials, pronunciation, pricing tabs and FAQ. `src/scripts/vals.js` maps UI state to the values
+  the markup binds to (`data-bs` style, `data-bt` text, `data-bc` class, `data-on` events).
+- Fonts (Geist, Geist Mono, Geist Pixel), Phosphor icons and the AI brand icons are self-hosted.
 
-**Read `project/Portfolio Site Desktop.dc.html` in full.** The user had this file open when they triggered the handoff, so it's almost certainly the primary design they want built. Read it top to bottom — don't skim. Then **follow its imports**: open every file it pulls in (shared components, CSS, scripts) so you understand how the pieces fit together before you start implementing.
+## Regenerating from the design
 
-**If anything is ambiguous, ask the user to confirm before you start implementing.** It's much cheaper to clarify scope up front than to build the wrong thing.
-
-## About the design files
-
-The design medium is **HTML/CSS/JS** — these are prototypes, not production code. Your job is to **recreate them pixel-perfectly** in whatever technology makes sense for the target codebase (React, Vue, native, whatever fits). Match the visual output; don't copy the prototype's internal structure unless it happens to fit.
-
-**Don't render these files in a browser or take screenshots unless the user asks you to.** Everything you need — dimensions, colors, layout rules — is spelled out in the source. Read the HTML and CSS directly; a screenshot won't tell you anything they don't.
-
-## Bundle contents
-
-- `README.md` — this file
-- `chats/` — conversation transcripts (read these!)
-- `project/` — the `Personal Portfolio Design` project files (HTML prototypes, assets, components)
+If the `.dc.html` files in `project/` are updated, `npm run convert` rebuilds the section components
+and `pseudo.css` from them. That overwrites `src/components/desktop|mobile/*`, so make content edits in
+the design files, or stop using the converter once you start editing the components by hand.

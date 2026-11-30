@@ -1,0 +1,22 @@
+{
+  "name": "gulraiz-portfolio",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "convert": "node scripts/convert-design.mjs"
+  },
+  "dependencies": {
+    "@fontsource/geist": "^5.3.0",
+    "@fontsource/geist-mono": "^5.3.0",
+    "@phosphor-icons/web": "^2.1.1",
+    "astro": "^5.18.2",
+    "lenis": "^1.1.13"
+  },
+  "devDependencies": {
+    "parse5": "^7.3.0"
+  }
+}

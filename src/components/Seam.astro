@@ -1,0 +1,9 @@
+---
+// ASCII "dissolve" band between two differently coloured sections (drawn by startSeams()).
+interface Props { variant: 'desktop' | 'mobile'; from: string; to: string }
+const { variant, from, to } = Astro.props;
+const style = variant === 'desktop'
+  ? `position:relative;height:72px;margin-bottom:-1px;flex-shrink:0;align-self:stretch;background:linear-gradient(rgb(${from}) 50%, rgb(${to}) 50%)`
+  : `position:relative;height:56px;margin-bottom:-1px;flex-shrink:0;background:linear-gradient(rgb(${from}) 50%, rgb(${to}) 50%)`;
+---
+<div data-name="Seam" style={style}><canvas data-name="Seam" data-from={from} data-to={to} style="position:absolute;left:0;top:0;width:100%;height:calc(100% + 1px);display:block;image-rendering:pixelated"></canvas></div>
